@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#350914">
+<meta name="robots" content="noindex">
+<title>Suna’ya küçük bir sürpriz ♥</title>
+<style>
+:root{--bg:#350914;--wine:#591126;--red:#8E243D;--rose:#D98A9D;--gold:#E8C98C;--cream:#FFF2E8;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{min-height:100vh;min-height:100dvh;color:var(--cream);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center;overflow-x:hidden;background:radial-gradient(120% 75% at 50% 30%,#6d1630,var(--wine) 35%,var(--bg) 75%) fixed var(--bg)}
+.scene{display:none;position:relative;z-index:1;min-height:100vh;min-height:100dvh;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:calc(72px + env(safe-area-inset-top)) 22px calc(36px + env(safe-area-inset-bottom))}
+.scene.on{display:flex;animation:in 1.1s ease both}
+.scene.out{animation:out .45s ease forwards}
+@keyframes in{from{opacity:0;transform:scale(1.04);filter:blur(6px)}}
+@keyframes out{to{opacity:0;transform:scale(.97);filter:blur(5px)}}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2.2rem,10vw,3.5rem);color:var(--gold);outline:0}
+h2{font-size:clamp(1.6rem,7vw,2.2rem);outline:0}
+p{max-width:30em}
+.btn{font:600 1.05rem var(--serif);min-height:56px;padding:14px 32px;border:0;border-radius:40px;color:var(--bg);background:linear-gradient(120deg,#f6e2b6,var(--gold),#d4ac68);box-shadow:0 8px 30px #e8c98c40;cursor:pointer;touch-action:manipulation;transition:transform .2s}
+.btn:active{transform:scale(.96)}
+button:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+[hidden]{display:none!important}
+#music{position:fixed;z-index:9;top:calc(14px + env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:1px solid #e8c98c80;background:#350914cc;color:var(--gold);font-size:22px;cursor:pointer}
+#music[aria-pressed=false]{opacity:.65;text-decoration:line-through}
+.hero{width:min(58vw,220px);filter:drop-shadow(0 0 28px #d98a9d88);animation:beat 3.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.06)}}
+.hearts{display:flex;flex-direction:column;gap:14px;width:min(100%,400px)}
+.heart{display:flex;align-items:center;gap:16px;min-height:104px;background:none;border:0;border-bottom:1px solid #e8c98c33;color:inherit;font:italic 1.15rem/1.45 var(--serif);text-align:left;cursor:pointer;padding:10px 4px}
+.heart svg{flex:none;width:76px;height:76px;transition:transform .7s cubic-bezier(.2,1.8,.4,1),filter .7s}
+.heart span{opacity:.75;font-style:normal;font-size:1rem}
+.heart.open svg{transform:rotate(360deg) scale(1.12);filter:drop-shadow(0 0 14px var(--gold))}
+.heart.open span{opacity:1;font:italic 1.2rem/1.45 var(--serif);animation:in .9s both}
+.env{position:relative;width:min(84vw,340px);aspect-ratio:3/2;margin-top:60px;border:0;background:#c9758a;border-radius:8px;cursor:pointer;perspective:900px;box-shadow:0 24px 50px #0007}
+.env i{position:absolute;inset:0;display:block}
+.paper{inset:8% 7%!important;background:var(--cream);border-radius:4px;z-index:1;transition:transform 1s .9s cubic-bezier(.3,.7,.2,1)}
+.front{z-index:2;background:linear-gradient(160deg,#e7a5b5,var(--rose));clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:8px}
+.flap{z-index:3;background:linear-gradient(#f0b9c6,#d07f93);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s .4s,z-index 0s .8s}
+.seal{position:absolute;z-index:4;left:50%;top:58%;width:64px;height:64px;margin:-32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b83655,var(--wine));color:var(--gold);font-size:30px;line-height:62px;box-shadow:0 3px 10px #0008;transition:.5s}
+.env.open .seal{opacity:0;transform:scale(1.7) rotate(25deg)}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .paper{transform:translateY(-62%)}
+.letter{width:min(100%,440px);padding:34px 24px;background:linear-gradient(#fffaf4,var(--cream));color:#43101f;font:1.1rem/1.75 var(--serif);text-align:left;border-radius:4px;box-shadow:0 24px 60px #0008,inset 0 0 0 7px var(--cream),inset 0 0 0 8px #c8a562;animation:rise 1.3s both}
+.letter p+p{margin-top:1em}
+.letter .sign{text-align:right;font-style:italic;font-size:1.35rem;color:var(--red)}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.94)}}
+.cake{width:min(78vw,300px);overflow:visible}
+.flame{transform-box:fill-box;transform-origin:bottom;animation:flick .9s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.85,1.18) rotate(4deg)}}
+.star{fill:var(--gold);animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.15}}
+.last{font:italic 1.45rem/1.7 var(--serif);animation:rise 1.8s .6s both}
+.fx{position:fixed;pointer-events:none;z-index:0;left:0;top:0;animation:float linear forwards}
+@keyframes float{from{transform:translateY(105vh);opacity:0}15%,75%{opacity:var(--o)}to{transform:translate(var(--x),-8vh) rotate(var(--r));opacity:0}}
+.conf{z-index:5;animation-name:fall;width:7px;height:12px}
+@keyframes fall{from{transform:translateY(-5vh)}to{transform:translate(var(--x),106vh) rotate3d(1,1,1,var(--r))}}
+@media (prefers-reduced-motion:reduce){*,.scene.on,.letter,.last{animation:none!important;transition:none!important}.fx{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x2="1" y2="1"><stop stop-color="#f2b3c1"/><stop offset=".5" stop-color="#b8334f"/><stop offset="1" stop-color="#6b102a"/></linearGradient>
+<symbol id="h" viewBox="-4 -4 108 100"><path d="M50 88C20 68 2 50 2 29C2 13 14 3 28 3C39 3 46 10 50 18C54 10 61 3 72 3C86 3 98 13 98 29C98 50 80 68 50 88Z"/></symbol>
+</defs></svg>
+
+<button id="music" aria-pressed="false" aria-label="Müziği aç">♫</button>
+<noscript><p style="padding:40px">İyi ki doğdun Suna’m ♥ Sürprizi görmek için bağlantıyı tarayıcıda aç.</p></noscript>
+
+<main>
+<section class="scene on">
+  <svg class="hero" viewBox="-4 -4 108 100" aria-hidden="true"><use href="#h" fill="url(#g)" stroke="#E8C98C" stroke-width="1"/><path d="M16 30C16 20 23 15 30 15" fill="none" stroke="#FFF2E8" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>
+  <h1 tabindex="-1">İyi ki doğdun Suna’m…</h1>
+  <p>Senin için küçücük bir şey hazırladım. İçinde birkaç kalp, birkaç güzel söz ve kocaman bir sevgi var.</p>
+  <button class="btn" id="start">Sürprize başlayalım ♥</button>
+</section>
+
+<section class="scene">
+  <h2 tabindex="-1">Üç kalbin içinde sana üç sözüm var</h2>
+  <div class="hearts" aria-live="polite">
+    <button class="heart" data-m="Gülüşün, en sevdiğim manzara."><svg aria-hidden="true" fill="#8E243D" stroke="#D98A9D" stroke-width="3"><use href="#h"/></svg><span>Birinci kalbe dokun</span></button>
+    <button class="heart" data-m="İyi ki yollarımız kesişmiş."><svg aria-hidden="true" fill="#8E243D" stroke="#D98A9D" stroke-width="3"><use href="#h"/></svg><span>İkinci kalbe dokun</span></button>
+    <button class="heart" data-m="Sen benim en güzel iyi ki’msin."><svg aria-hidden="true" fill="#8E243D" stroke="#D98A9D" stroke-width="3"><use href="#h"/></svg><span>Üçüncü kalbe dokun</span></button>
+  </div>
+  <div id="done" hidden><p>Üç kalbi de buldun. Zaten benimkini çoktan bulmuştun ♥</p><br><button class="btn" data-next>Mektubuma geç</button></div>
+</section>
+
+<section class="scene">
+  <h2 tabindex="-1">Sana bir mektubum var</h2>
+  <button class="env" id="env" aria-label="Mektup zarfını aç"><i class="paper"></i><i class="front"></i><i class="flap"></i><span class="seal">♥</span></button>
+  <p id="hint">Açmak için zarfa dokun</p>
+  <article class="letter" id="letter" tabindex="-1" hidden>
+    <p>Canım Suna’m,</p>
+    <p>İyi ki doğdun, iyi ki varsın.</p>
+    <p>Gülüşüne bayılıyorum. Güzel yüzünden gülümseme hiç eksik olmasın. Yeni yaşın sana kalbin kadar güzel günler, huzur, sağlık ve mutluluk getirsin.</p>
+    <p>Her yeni yaşında yanında olmayı, birlikte nice güzel anılar biriktirmeyi diliyorum.</p>
+    <p>Tüm doğum günlerinde beraber olmamız dileğiyle…</p>
+    <p>İyi ki hayatımdasın. Seni çok seviyorum.</p>
+    <p class="sign">Sevgilin… ♥</p>
+  </article>
+  <button class="btn" id="after" data-next hidden>Son bir sürprizim var</button>
+</section>
+
+<section class="scene">
+  <svg class="cake" viewBox="0 0 300 250" role="img" aria-label="Mumlu doğum günü pastası">
+    <path class="star" d="M30 40l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM265 25l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM272 120l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+    <ellipse cx="150" cy="228" rx="128" ry="14" fill="#E8C98C"/>
+    <rect x="50" y="150" width="200" height="76" rx="10" fill="#D98A9D"/>
+    <path d="M50 160q0-10 10-10h180q10 0 10 10v12q-12 18-25 0q-12 30-25 0q-13 18-25 0q-12 26-25 0q-13 18-25 0q-12 30-25 0q-13 18-25 0q-12 16-25 0z" fill="#FFF2E8"/>
+    <rect x="84" y="100" width="132" height="52" rx="8" fill="#8E243D"/>
+    <path d="M84 108q0-8 8-8h116q8 0 8 8v8q-11 17-22 0q-11 25-22 0q-11 15-22 0q-11 22-22 0q-11 15-22 0q-11 24-22 0z" fill="#FFF2E8"/>
+    <g fill="#E8C98C"><path d="M112 66h8v34h-8zM146 56h8v44h-8zM180 66h8v34h-8z"/><circle cx="75" cy="205" r="4"/><circle cx="112" cy="205" r="4"/><circle cx="150" cy="205" r="4"/><circle cx="188" cy="205" r="4"/><circle cx="225" cy="205" r="4"/></g>
+    <g fill="#ffcf6b" style="filter:drop-shadow(0 0 9px #ffb347)"><path class="flame" d="M116 40q11 15 0 24q-11-9 0-24"/><path class="flame" d="M150 30q11 15 0 24q-11-9 0-24" style="animation-delay:-.4s"/><path class="flame" d="M184 40q11 15 0 24q-11-9 0-24" style="animation-delay:-.7s"/></g>
+  </svg>
+  <h1 tabindex="-1">İyi ki doğdun güzelim Suna!</h1>
+  <p id="wishText">Bir dilek tut…<br><br>Benim dileğim belli: Nice yaşlarını elini tutarak kutlamak.</p>
+  <button class="btn" id="wish">Dileğimi tuttum ♥</button>
+  <div aria-live="polite"><p class="last" id="last" hidden>Seni çok seviyorum.<br><br>İyi ki doğdun, Suna’m.<br><br>Sonsuz sevgimle,<br>Sevgilin…</p></div>
+</section>
+</main>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), scenes = document.querySelectorAll('.scene');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur = 0, busy = false;
+
+function next() {
+  if (busy || cur >= scenes.length - 1) return;
+  busy = true;
+  scenes[cur].classList.add('out');
+  setTimeout(() => {
+    scenes[cur].classList.remove('on', 'out');
+    scenes[++cur].classList.add('on');
+    scrollTo(0, 0);
+    scenes[cur].querySelector('h1,h2').focus({preventScroll: true});
+    busy = false;
+  }, calm ? 0 : 450);
+}
+
+// Parçacıklar: her biri animasyonu bitince silinir
+function piece(cls, text, css, sec, delay = 0) {
+  if (calm) return;
+  const e = document.createElement('i');
+  e.className = 'fx ' + cls; e.textContent = text; e.setAttribute('aria-hidden', 'true');
+  e.style.cssText = css + `;left:${Math.random()*96}vw;--x:${Math.random()*120-60}px;--r:${Math.random()*720-360}deg;animation-duration:${sec}s;animation-delay:${delay}s;animation-fill-mode:both`;
+  e.onanimationend = () => e.remove();
+  document.body.append(e);
+}
+const ambient = () => {
+  if (document.hidden) return;
+  const h = Math.random() < .4;
+  piece('', h ? '♥' : '✦', `--o:.45;color:${h ? '#D98A9D' : '#E8C98C'};font-size:${8 + Math.random()*10}px`, 9 + Math.random()*7);
+};
+setInterval(ambient, 900);
+
+// Orijinal melodi: Web Audio ile cihazda üretilir, dosya veya servis gerekmez
+let ac, master, playing = false, step = 0, when = 0;
+const chords = [[48,64,67,71],[45,64,69,72],[41,65,69,72],[43,62,67,71]];
+const order = [1,2,3,2,1,3];
+function note(midi, t, len, vol) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = 'triangle'; o.frequency.value = 440 * 2 ** ((midi - 69) / 12);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + .03);
+  g.gain.exponentialRampToValueAtTime(.001, t + len);
+  o.connect(g).connect(master); o.start(t); o.stop(t + len);
+}
+function schedule() {
+  if (!playing) return;
+  if (when < ac.currentTime) when = ac.currentTime + .05;
+  while (when < ac.currentTime + 1.5) {
+    const c = chords[Math.floor(step / 6) % 4], i = step % 6;
+    if (!i) note(c[0], when, 2.8, .35);
+    note(c[order[i]] + (Math.floor(step / 24) % 2 && i === 2 ? 12 : 0), when, 1.6, .22);
+    step++; when += .42;
+  }
+}
+function music(on) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  if (!ac) { ac = new AC(); master = ac.createGain(); master.gain.value = .22; master.connect(ac.destination); setInterval(schedule, 300); }
+  playing = on;
+  (on ? ac.resume() : ac.suspend()).catch(() => {});
+  schedule();
+  $('#music').setAttribute('aria-pressed', on);
+  $('#music').setAttribute('aria-label', on ? 'Müziği kapat' : 'Müziği aç');
+}
+$('#music').onclick = () => music(!playing);
+document.addEventListener('visibilitychange', () => {
+  if (ac && playing) document.hidden ? ac.suspend() : ac.resume();
+});
+
+$('#start').onclick = () => { if (!ac) music(true); next(); };
+document.querySelectorAll('[data-next]').forEach(b => b.onclick = next);
+
+const colors = [['#D98A9D','#FFF2E8'], ['#E8C98C','#FFF2E8'], ['#c22f52','#E8C98C']];
+document.querySelectorAll('.heart').forEach((b, i) => b.onclick = () => {
+  if (b.classList.contains('open')) return;
+  b.classList.add('open');
+  b.querySelector('span').textContent = b.dataset.m;
+  const s = b.querySelector('svg');
+  s.setAttribute('fill', colors[i][0]); s.setAttribute('stroke', colors[i][1]);
+  if (document.querySelectorAll('.heart.open').length === 3) {
+    $('#done').hidden = false;
+    $('#done').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
+});
+
+$('#env').onclick = () => {
+  const env = $('#env');
+  if (env.classList.contains('open')) return;
+  env.classList.add('open'); $('#hint').textContent = 'Senin için…';
+  setTimeout(() => {
+    env.hidden = $('#hint').hidden = true;
+    $('#letter').hidden = $('#after').hidden = false;
+    $('#letter').focus({preventScroll: true});
+  }, calm ? 0 : 2300);
+};
+
+$('#wish').onclick = () => {
+  $('#wish').hidden = $('#wishText').hidden = true;
+  $('#last').hidden = false;
+  $('#last').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  const c = ['#E8C98C','#f6e2b6','#D98A9D','#FFF2E8'];
+  for (let i = 0; i < 90; i++) piece('conf', '', `background:${c[i % 4]}`, 3 + Math.random()*2, Math.random()*1.5);
+  for (let i = 0; i < 35; i++) piece('', '♥', `--o:.9;z-index:0;color:${i % 2 ? '#D98A9D' : '#e0607c'};font-size:${16 + Math.random()*22}px`, 4 + Math.random()*4, Math.random()*3);
+};
+})();
+</script>
+</body>
+</html>
